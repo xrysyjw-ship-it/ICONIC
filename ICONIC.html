@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ICONIC — 아이콘 레퍼런스</title>
+<style>
+:root{--navy:#1F3864;--teal:#2F9E9E;--gold:#C9A84C;--bg:#f4f4f0;--card:#fff;--bdr:#ddddd5;--txt:#222;--muted:#888;--fav-c:#e8a000}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'맑은 고딕','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--txt);overscroll-behavior:none}
+
+/* ── HEADER ── */
+.hd{position:sticky;top:0;z-index:100;background:var(--navy);padding:10px 14px 0}
+.hd-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.logo-stripes{display:flex;gap:3px;align-items:center}
+.stripe{width:4px;height:28px;border-radius:2px}
+.s1{background:#3a5a9a}
+.s2{background:var(--teal)}
+.s3{background:var(--gold)}
+.hd-text{display:flex;flex-direction:column}
+.hd-title{color:#fff;font-size:16px;font-weight:700;white-space:nowrap;letter-spacing:-0.3px}
+.hd-title span{color:var(--gold);font-size:11px;font-weight:400;margin-left:6px;opacity:.8}
+.hd-sub{color:#a8b8d0;font-size:10px;margin-top:1px}
+.search-wrap{flex:1;position:relative}
+.search-wrap input{width:100%;padding:7px 12px 7px 30px;border-radius:20px;border:none;font-size:13px;outline:none;background:#2d4f7a;color:#fff}
+.search-wrap input::placeholder{color:#7a9abd}
+.search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#7a9abd;font-size:13px;pointer-events:none}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:5px;padding:6px 14px 8px;overflow-x:auto;background:var(--navy)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:4px 11px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;font-size:11px;cursor:pointer;color:rgba(255,255,255,.7);flex-shrink:0;transition:all .15s}
+.tab.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+
+/* ── CONTENT ── */
+.content{padding:12px 12px 100px}
+
+/* ── SECTION ── */
+.sec{margin-bottom:20px}
+.sec.hide{display:none}
+.sec-hd{display:flex;align-items:center;gap:6px;padding:5px 10px;background:#eef2ff;border-left:3px solid var(--gold);margin-bottom:8px;border-radius:0 4px 4px 0}
+.sec-num{font-size:10px;font-weight:700;color:var(--teal);min-width:18px}
+.sec-name{font-size:12px;font-weight:700;color:var(--navy)}
+.sec-cnt{font-size:10px;color:var(--muted);margin-left:auto}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:5px}
+
+/* ── CARD ── */
+.sc{position:relative;background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:10px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:border-color .12s,background .12s;user-select:none}
+.sc:active{background:#f0ede4}
+.sc.copied{border-color:var(--gold);background:#fffbe6}
+.sc.favd{border-color:#4a90d9;background:#f0f6ff}
+.sc-char{font-size:22px;line-height:1.2;min-height:28px;display:flex;align-items:center;justify-content:center}
+.sc-name{font-size:9px;color:var(--muted);text-align:center;line-height:1.3;word-break:keep-all;max-width:64px}
+.fav-btn{position:absolute;top:3px;right:4px;font-size:11px;color:#ccc;cursor:pointer;padding:2px;line-height:1;background:none;border:none}
+.fav-btn.on{color:var(--fav-c)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:7px 18px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:18px;right:14px;z-index:200;background:var(--navy);color:#fff;border:none;border-radius:22px;padding:9px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fab-cnt{background:var(--gold);color:var(--navy);border-radius:10px;padding:1px 6px;font-size:11px;font-weight:700;min-width:18px;text-align:center}
+
+/* ── FAV PANEL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:none;opacity:0;transition:opacity .25s}
+.overlay.open{display:block;opacity:1}
+.fav-panel{position:fixed;bottom:0;left:0;right:0;z-index:400;background:#fff;border-radius:16px 16px 0 0;padding:14px;max-height:78vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s}
+.fav-panel.open{transform:translateY(0)}
+.fp-hd{display:flex;align-items:center;margin-bottom:10px}
+.fp-title{font-size:15px;font-weight:700;color:var(--navy);flex:1}
+.fp-close{background:none;border:none;font-size:22px;cursor:pointer;color:#888;padding:4px}
+.fp-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.btn{padding:7px 13px;border-radius:8px;border:1px solid var(--bdr);background:#fff;font-size:12px;cursor:pointer;color:#444;font-family:inherit}
+.btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.btn.red{color:#d0392b;border-color:#e0b0b0}
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:5px;overflow-y:auto;padding-bottom:8px;flex:1}
+.fp-empty{text-align:center;color:var(--muted);font-size:13px;padding:36px 0;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.fp-empty span{font-size:28px}
+
+/* ── BANNER ── */
+.banner{height:26px;background:linear-gradient(90deg,#162a4e 0%,#1a3460 50%,#162a4e 100%);border-bottom:1px solid rgba(47,158,158,.35);overflow:hidden;position:relative}
+.banner-track{display:inline-flex;align-items:center;white-space:nowrap;animation:bannerScroll 28s linear infinite;height:26px}
+.banner-track:hover{animation-play-state:paused}
+.banner-item{display:inline-flex;align-items:center;gap:5px;padding:0 18px;font-size:10.5px;color:#b8cce4;height:26px}
+.banner-item .b-key{color:var(--gold);font-weight:700}
+.banner-sep{color:rgba(47,158,158,.6);padding:0 6px;font-size:9px}
+@keyframes bannerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-top">
+    <div class="logo-stripes">
+      <div class="stripe s1"></div>
+      <div class="stripe s2"></div>
+      <div class="stripe s3"></div>
+    </div>
+    <div class="hd-text">
+      <div class="hd-title">ICONIC <span>by 유정우</span></div>
+      <div class="hd-sub">아이콘 레퍼런스 · DOCX · XLSX · PPTX · HWP 공용</div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="아이콘 이름 검색..." autocomplete="off">
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="banner" id="banner"></div>
+<div class="content" id="content">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<button class="fab" onclick="openFav()">
+  <span>★ 즐겨찾기</span>
+  <span class="fab-cnt" id="fabCnt">0</span>
+</button>
+
+<div class="overlay" id="overlay" onclick="closeFav()"></div>
+<div class="fav-panel" id="favPanel">
+  <div class="fp-hd">
+    <span class="fp-title">★ 즐겨찾기</span>
+    <button class="fp-close" onclick="closeFav()">×</button>
+  </div>
+  <div class="fp-acts">
+    <button class="btn navy" onclick="copyAllFav()">전체 복사</button>
+    <button class="btn gold" onclick="downloadFav('sym')">기호만 저장 (.txt)</button>
+    <button class="btn gold" onclick="downloadFav('tsv')">이름포함 저장 (.txt)</button>
+    <button class="btn red" onclick="clearFav()">전체 삭제</button>
+  </div>
+  <div id="favContent"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const DATA = [
+{id:'realestate', name:'부동산·개발·상업', syms:[
+  ['🏢','오피스빌딩'],['🏗️','공사중·시공'],['🏛️','공공건물'],['🏬','상가'],['🏪','소매점'],
+  ['🏨','호텔'],['🏦','은행건물'],['🏠','주택'],['🏡','단독주택'],['🏘️','주거단지'],
+  ['🏚️','노후건물'],['🏰','랜드마크'],['🚪','출입구·도어'],['🪟','창문'],['🛗','엘리베이터'],
+  ['🪜','계단'],['🛋️','인테리어·가구'],['🪞','거울'],['🪑','의자'],['🛏️','침실'],
+  ['🚿','욕실'],['🛁','욕조'],['🧱','벽돌·자재'],['🪵','목재'],['🪨','석재'],
+  ['🔩','볼트·부자재'],['🔧','렌치·설비'],['⚙️','기계설비'],
+  ['🗺️','지도·입지'],['📍','위치핀'],['📌','위치고정'],
+  ['🌆','도심전경'],['🌇','석양도시'],['🌃','야경'],['🌉','교량·인프라'],
+  ['🛣️','도로·교통망'],['🚉','역세권'],['🚗','주차·차량'],['🅿️','주차장'],
+  ['🔑','열쇠·입주'],['🗝️','마스터키'],['🔐','보안잠금'],['🔏','서명잠금'],
+  ['📐','설계도면'],['📏','실측'],['✍️','자필서명'],['🖊️','서명·계약'],
+]},
+{id:'finance', name:'투자·금융·IR', syms:[
+  ['💰','자금·예산'],['💵','현금'],['💸','자금집행'],['💳','카드결제'],['🏦','금융기관'],
+  ['🪙','코인·소액'],['📊','차트·통계'],['📈','상승·성장'],['📉','하락·감소'],
+  ['📋','리포트'],['🧾','영수증·세금계산서'],['📑','서류일체'],['💹','환율·FX'],
+  ['🏧','ATM'],['💱','환전'],['🤝','계약·협약'],
+  ['⚖️','밸런스·법적'],['🏆','목표달성'],['🥇','최우선'],['🎯','KPI·목표'],
+  ['🧮','회계·계산'],['🔍','실사·DD'],['🔎','심층분석'],['🧐','검토·리뷰'],
+  ['📤','출금·지출'],['📥','입금·수입'],
+  ['💡','투자아이디어'],['⚡','수익률'],['🔋','유동성'],
+  ['🛡️','리스크관리'],['⚠️','리스크'],['🚨','긴급경보'],
+  ['📅','이자납기'],['⏳','만기'],['🏅','신용등급'],['🌟','우량'],
+  ['🔗','연결·관계사'],['🗃️','포트폴리오'],
+]},
+{id:'ops', name:'운영·전략·기획·MD', syms:[
+  ['⚙️','운영·설정'],['🔄','순환·반복'],['🔃','갱신·업데이트'],['🔁','루프'],
+  ['🛒','MD·구성'],['🛍️','리테일'],['🏪','매장운영'],['🏬','복합몰'],
+  ['🎯','전략목표'],['🎲','의사결정'],['♟️','체스전략'],['🧩','솔루션'],
+  ['📊','KPI'],['📋','태스크'],['✅','완료'],['☑️','체크완료'],
+  ['🗓️','일정계획'],['📆','스케줄'],['🗒️','운영노트'],
+  ['🚀','런칭'],['🛫','출발·개시'],['🛬','안착·완료'],
+  ['🔧','유지보수'],['🛠️','수리·개선'],['🪛','세부조정'],
+  ['📣','공지'],['📢','공표'],['📡','송출'],
+  ['🤖','자동화'],['💻','시스템운영'],['🖥️','모니터링'],
+  ['📦','물류·재고'],['🚚','배송'],
+  ['🧭','방향설정'],['🗺️','로드맵'],['🛣️','경로'],
+  ['👁️','모니터링'],['🔭','비전·조망'],['🔬','분석'],
+  ['💬','커뮤니케이션'],['📩','메시지'],
+  ['🏁','완주·마감'],['🚩','중간지점'],['🔖','북마크'],['⛳','목표지점'],
+]},
+{id:'content', name:'콘텐츠·공공·해외', syms:[
+  ['🥽','XR·메타버스'],['🕶️','AR'],['🖥️','디지털콘텐츠'],['📱','모바일콘텐츠'],
+  ['🎞️','영상'],['🎬','영화·미디어'],['🎥','촬영'],['📸','사진'],
+  ['🖼️','이미지·디자인'],['🎨','크리에이티브'],['✏️','편집'],['🖌️','브랜딩'],
+  ['📰','언론·홍보'],['📄','보도자료'],['📝','원고'],
+  ['🏛️','공공기관'],['🏥','의료기관'],['🏫','교육기관'],['⚖️','사법·법원'],
+  ['🌏','글로벌'],['🌍','해외사업'],['🌐','인터넷·네트워크'],
+  ['✈️','출장·해외'],['🧳','출장준비'],
+  ['🎭','공연·이벤트'],['🎪','전시·박람회'],
+  ['📡','방송·미디어'],['📺','TV'],['🎙️','인터뷰·팟캐스트'],['🎤','발표'],['🔊','홍보·스피커'],
+  ['💌','뉴스레터'],['📮','배포'],
+  ['🏆','어워드'],['🎖️','수상·인증'],['🤝','파트너십·MOU'],['♻️','ESG'],
+]},
+{id:'status', name:'상태·알림·체크', syms:[
+  ['✅','완료·승인'],['☑️','체크완료'],['✔️','확인'],
+  ['❌','취소·불가'],['🚫','금지'],['⛔','정지'],
+  ['⚠️','경고'],['🚨','긴급·알럿'],['🔔','알림'],['🔕','알림끔'],
+  ['💡','아이디어·참고'],['📌','중요고정'],['📍','포인트'],
+  ['🔥','핫이슈·우선'],['⚡','즉시처리'],['💥','임팩트'],
+  ['🆕','신규'],['🆙','업그레이드'],['🆒','확정'],
+  ['🔵','정보'],['🟡','주의'],['🟠','경고'],['🔴','위험'],['🟢','정상'],
+  ['🔒','잠금·보안'],['🔓','잠금해제'],['🔐','보안완료'],
+  ['⭕','가능·정답'],['❎','불가·오답'],
+  ['📶','진행도'],['🔋','에너지·여력'],['⏸️','일시정지'],['▶️','시작'],['⏹️','중단'],
+  ['🎉','완성·축하'],['🎊','달성'],['👍','긍정'],['👎','부정'],['👌','OK'],
+  ['🆘','SOS·도움요청'],['♾️','무제한'],
+]},
+{id:'people', name:'사람·조직·소통', syms:[
+  ['👤','개인'],['👥','팀·그룹'],['🧑‍💼','직원·담당자'],['👔','임원'],
+  ['🧑‍💻','개발자'],['🧑‍🎨','디자이너'],['🧑‍🔧','기술자'],['🧑‍🏫','강사'],
+  ['🧑‍⚕️','의료인'],['🧑‍⚖️','법조인'],
+  ['👑','대표·CEO'],['🎓','전문가·졸업'],['🏅','인증전문가'],
+  ['💬','대화'],['🗣️','발표'],['💭','기획·아이디어'],
+  ['📣','공지'],['📢','브리핑'],['🤫','기밀'],
+  ['🤝','계약·악수'],['🫂','협력'],
+  ['🏃','실행·이동'],['🚶','현장방문'],['🧳','출장'],
+  ['👀','감시·모니터링'],['☝️','첫번째·강조'],
+  ['✍️','서명'],['🤙','연락'],['📞','전화'],['📱','모바일소통'],
+  ['📧','이메일'],['💌','메시지'],['📬','수신'],
+  ['🧠','지식·전문성'],['💪','역량'],['🌟','우수인재'],['🏆','성과'],
+]},
+{id:'doc', name:'문서·파일·데이터', syms:[
+  ['📄','문서'],['📃','페이지'],['📑','서류뭉치'],['📋','클립보드'],
+  ['📝','필기·기록'],['✏️','편집'],['🖊️','서명용'],['🖋️','공식서명'],
+  ['📁','폴더'],['📂','열린폴더'],['🗂️','파일함'],['🗃️','문서함'],
+  ['📦','패키지·박스'],['📫','우편함'],
+  ['💾','저장'],['🖨️','출력·인쇄'],
+  ['🖥️','PC·시스템'],['💻','노트북'],['⌨️','입력'],
+  ['📊','스프레드시트'],['📈','그래프'],['📉','하락차트'],
+  ['🔍','검색'],['🔎','상세검색'],['🧐','리뷰·검토'],
+  ['📧','이메일'],['📨','수신메일'],['📩','발신메일'],
+  ['📌','고정·핀'],['🔖','책갈피'],['🏷️','태그·라벨'],
+  ['📎','첨부'],['🖇️','연결첨부'],['📏','규격'],['📐','도면'],
+  ['🗑️','삭제'],['♻️','재활용·갱신'],
+  ['🔗','링크·하이퍼링크'],['🌐','URL·웹'],
+  ['🔐','암호화'],['🔒','잠금문서'],['🔓','공개문서'],
+  ['📓','노트'],['📔','다이어리'],['📒','원장'],['📕','레드북'],['📗','그린북'],['📘','블루북'],
+]},
+{id:'time', name:'시간·일정·프로세스', syms:[
+  ['📅','달력·일정'],['🗓️','스케줄러'],['📆','특정일'],
+  ['⏰','알람·시간'],['⏱️','스톱워치'],['⏲️','타이머'],
+  ['⌛','모래시계·만기'],['⏳','진행중만기'],
+  ['🚀','시작·런칭'],['🛫','출발'],['🛬','도착·완료'],
+  ['🏁','피니시'],['🚩','체크포인트'],
+  ['🔄','반복주기'],['🔁','루프'],['🔂','단계반복'],
+  ['1️⃣','1단계'],['2️⃣','2단계'],['3️⃣','3단계'],['4️⃣','4단계'],['5️⃣','5단계'],
+  ['6️⃣','6단계'],['7️⃣','7단계'],['8️⃣','8단계'],['9️⃣','9단계'],['🔟','10단계'],
+  ['⚡','즉시'],['💨','빠른진행'],['🐢','검토·천천히'],
+  ['🔜','다음단계'],['🔛','진행중'],['🔝','최우선'],
+  ['🌅','오전·시작'],['🌇','저녁·마감'],['🌙','야간'],
+  ['⏸️','일시정지'],['▶️','재개'],['⏹️','종료'],
+]},
+{id:'tech', name:'도구·기술·디지털', syms:[
+  ['💻','노트북·PC'],['🖥️','데스크톱'],['📱','스마트폰'],['⌨️','키보드'],['🖱️','마우스'],
+  ['🤖','AI·자동화'],['🧠','AI·딥러닝'],['🦾','로봇팔·자동화'],
+  ['⚙️','설정·엔진'],['🔧','렌치·정비'],['🛠️','툴박스'],['🪛','드라이버'],
+  ['🔩','볼트·연결'],['🧲','연결·API'],['🔗','링크'],['🕸️','네트워크망'],
+  ['📡','통신·전송'],['🛰️','위성·클라우드'],['🌐','인터넷'],
+  ['💾','스토리지'],['💿','디스크'],['📀','드라이브'],
+  ['🔌','플러그·연결'],['🔋','배터리·에너지'],['⚡','전력'],
+  ['📷','카메라'],['🎥','비디오'],['🔊','스피커'],['🎙️','마이크'],['🖨️','프린터'],
+  ['🔍','검색·분석'],['🔎','디버그'],['🧪','테스트'],
+  ['📊','데이터시각화'],['🗄️','데이터베이스'],
+  ['☁️','클라우드'],['🔐','보안·암호'],['🛡️','방화벽'],
+  ['💬','챗봇'],['📲','앱알림'],
+]},
+{id:'nature', name:'자연·환경·공간', syms:[
+  ['🌱','성장·신규'],['🌿','친환경'],['🍀','행운·ESG'],['🌳','안정·지속'],['🌲','상록·지속성'],
+  ['🌾','수확·결실'],['🌻','밝음·에너지'],['🌸','봄·분양시즌'],
+  ['☀️','맑음·활성'],['🌤️','부분활성'],['⛅','중간'],['🌧️','리스크·우천'],
+  ['⛈️','위기'],['❄️','동결·중단'],['🌊','유동성'],
+  ['🌏','글로벌'],['🌍','해외시장'],
+  ['🏔️','고목표·도전'],['⛰️','장애물'],['🗻','정상'],
+  ['🏖️','상업지구'],['🏜️','미개발지'],
+  ['🌆','도심'],['🌇','부도심'],['🌃','야간상권'],['🌉','교량·인프라'],
+  ['🔥','핫플레이스'],['💧','공급'],['💨','빠른순환'],
+  ['🌈','다양성·포트폴리오'],['⭐','스타자산'],['✨','하이라이트'],['💫','포텐셜'],
+  ['🌕','완성·만월'],
+]},
+{id:'symbols', name:'HWP·Excel 특수문자', syms:[
+  ['◈','다이아박스 (HWP 대제목)'],['◆','블랙다이아 (중제목)'],['◇','빈다이아 (소제목)'],
+  ['▶','채움삼각 (항목)'],['▷','빈삼각 (하위항목)'],
+  ['●','블랙원 (글머리)'],['○','화이트원 (하위글머리)'],
+  ['■','블랙사각 (강조항목)'],['□','화이트사각 (하위항목)'],
+  ['▪','소블랙사각'],['▫','소화이트사각'],
+  ['※','참고·일러두기'],['★','별 강조'],['☆','빈별'],
+  ['·','가운데점 (구분자)'],['•','불릿'],['‣','삼각불릿'],
+  ['—','엠대시'],['–','엔대시'],['…','말줄임'],
+  ['「','낫표(여는)'],['」','낫표(닫는)'],['『','겹낫표(여는)'],['』','겹낫표(닫는)'],
+  ['《','이중꺾쇠(여는)'],['》','이중꺾쇠(닫는)'],['〈','꺾쇠(여는)'],['〉','꺾쇠(닫는)'],
+  ['【','굵은꺾쇠(여는)'],['】','굵은꺾쇠(닫는)'],
+  ['©','저작권'],['®','등록상표'],['™','상표TM'],['§','법조항'],
+]},
+{id:'numbers', name:'원문자·로마숫자', syms:[
+  ['①','원①'],['②','원②'],['③','원③'],['④','원④'],['⑤','원⑤'],
+  ['⑥','원⑥'],['⑦','원⑦'],['⑧','원⑧'],['⑨','원⑨'],['⑩','원⑩'],
+  ['⑪','원⑪'],['⑫','원⑫'],['⑬','원⑬'],['⑭','원⑭'],['⑮','원⑮'],
+  ['⑯','원⑯'],['⑰','원⑰'],['⑱','원⑱'],['⑲','원⑲'],['⑳','원⑳'],
+  ['ⓐ','원a'],['ⓑ','원b'],['ⓒ','원c'],['ⓓ','원d'],['ⓔ','원e'],
+  ['ⓕ','원f'],['ⓖ','원g'],['ⓗ','원h'],['ⓘ','원i'],['ⓙ','원j'],
+  ['ⓚ','원k'],['ⓛ','원l'],['ⓜ','원m'],['ⓝ','원n'],['ⓞ','원o'],
+  ['ⓟ','원p'],['ⓠ','원q'],['ⓡ','원r'],['ⓢ','원s'],['ⓣ','원t'],
+  ['Ⅰ','로마Ⅰ'],['Ⅱ','로마Ⅱ'],['Ⅲ','로마Ⅲ'],['Ⅳ','로마Ⅳ'],['Ⅴ','로마Ⅴ'],
+  ['Ⅵ','로마Ⅵ'],['Ⅶ','로마Ⅶ'],['Ⅷ','로마Ⅷ'],['Ⅸ','로마Ⅸ'],['Ⅹ','로마Ⅹ'],
+  ['ⅰ','소문자ⅰ'],['ⅱ','소문자ⅱ'],['ⅲ','소문자ⅲ'],['ⅳ','소문자ⅳ'],['ⅴ','소문자ⅴ'],
+  ['㉠','원㉠'],['㉡','원㉡'],['㉢','원㉢'],['㉣','원㉣'],['㉤','원㉤'],
+  ['㉮','원가'],['㉯','원나'],['㉰','원다'],['㉱','원라'],['㉲','원마'],
+  ['⑴','괄호1'],['⑵','괄호2'],['⑶','괄호3'],['⑷','괄호4'],['⑸','괄호5'],
+  ['⑹','괄호6'],['⑺','괄호7'],['⑻','괄호8'],['⑼','괄호9'],['⑽','괄호10'],
+]},
+{id:'arrows', name:'화살표·방향·흐름', syms:[
+  ['→','가는 우'],['←','가는 좌'],['↑','가는 위'],['↓','가는 아래'],
+  ['↔','좌우'],['↕','상하'],['↗','우상'],['↘','우하'],['↙','좌하'],['↖','좌상'],
+  ['⇒','이중 우'],['⇐','이중 좌'],['⇑','이중 위'],['⇓','이중 아래'],['⇔','이중 좌우'],
+  ['➡','채운 우'],['⬅','채운 좌'],['⬆','채운 위'],['⬇','채운 아래'],
+  ['▶','삼각 우'],['◀','삼각 좌'],['▲','삼각 위'],['▼','삼각 아래'],
+  ['▷','빈삼각 우'],['◁','빈삼각 좌'],['△','빈삼각 위'],['▽','빈삼각 아래'],
+  ['↩️','되돌아가기'],['↪️','앞으로'],
+  ['🔄','순환'],['🔃','갱신'],['🔁','반복'],
+  ['↺','반시계'],['↻','시계'],
+  ['↳','들여 우하'],['↵','줄바꿈'],
+  ['⤴','우상 꺾임'],['⤵','우하 꺾임'],
+  ['⟹','긴 이중 우'],['⟸','긴 이중 좌'],
+  ['⇢','점선 우'],['⇠','점선 좌'],
+]},
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let favs = JSON.parse(localStorage.getItem('iconic_favs')||'[]');
+let activeTab = 'all';
+let searchQ = '';
+
+// ══════════════════════════════════════════
+// BUILD UI
+// ══════════════════════════════════════════
+function init(){
+  const tabEl = document.getElementById('tabs');
+  const allTab = makeTab('all','전체');
+  allTab.classList.add('on');
+  tabEl.appendChild(allTab);
+  DATA.forEach(cat=>{
+    const label = cat.name.split('·')[0];
+    tabEl.appendChild(makeTab(cat.id, label));
+  });
+
+  const contentEl = document.getElementById('content');
+  DATA.forEach((cat, idx)=>{
+    const sec = document.createElement('div');
+    sec.className = 'sec';
+    sec.id = 'sec_'+cat.id;
+    sec.innerHTML = `<div class="sec-hd"><span class="sec-num">${String(idx+1).padStart(2,'0')}</span><span class="sec-name">${cat.name}</span><span class="sec-cnt">${cat.syms.length}개</span></div>`;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    grid.id = 'grid_'+cat.id;
+    cat.syms.forEach(([ch,nm])=>{
+      grid.appendChild(makeCard(ch,nm));
+    });
+    sec.appendChild(grid);
+    contentEl.appendChild(sec);
+  });
+
+  renderFav();
+  updateFabCnt();
+}
+
+function makeTab(id, label){
+  const b = document.createElement('button');
+  b.className = 'tab';
+  b.dataset.id = id;
+  b.textContent = label;
+  b.onclick = ()=>switchTab(id);
+  return b;
+}
+
+function makeCard(ch, nm, inFav=false){
+  const isFaved = favs.some(f=>f.char===ch);
+  const d = document.createElement('div');
+  d.className = 'sc' + (isFaved?' favd':'');
+  d.dataset.char = ch;
+  d.dataset.name = nm;
+  d.innerHTML = `
+    <button class="fav-btn${isFaved?' on':''}" title="즐겨찾기" onclick="toggleFav(event,'${encodeURIComponent(ch)}','${encodeURIComponent(nm)}')">${isFaved?'★':'☆'}</button>
+    <span class="sc-char">${ch}</span>
+    <span class="sc-name">${nm}</span>`;
+  d.addEventListener('click', e=>{
+    if(e.target.classList.contains('fav-btn')) return;
+    copyChar(ch, nm, d);
+  });
+  return d;
+}
+
+// ══════════════════════════════════════════
+// TAB
+// ══════════════════════════════════════════
+function switchTab(id){
+  activeTab = id;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.id===id));
+  DATA.forEach(cat=>{
+    const sec = document.getElementById('sec_'+cat.id);
+    if(id==='all') sec.classList.remove('hide');
+    else sec.classList.toggle('hide', cat.id!==id);
+  });
+  if(id!=='all'){
+    const sec = document.getElementById('sec_'+id);
+    if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+// ══════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════
+document.getElementById('searchInput').addEventListener('input', function(){
+  searchQ = this.value.trim().toLowerCase();
+  if(!searchQ){
+    document.querySelectorAll('.sc').forEach(c=>c.style.display='');
+    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('hide'));
+    switchTab('all');
+    return;
+  }
+  activeTab='all';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id==='all'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('hide'));
+
+  DATA.forEach(cat=>{
+    let anyVisible=false;
+    cat.syms.forEach(([ch,nm])=>{
+      const card = document.querySelector(`#grid_${cat.id} .sc[data-char="${CSS.escape(ch)}"]`);
+      if(!card) return;
+      const match = nm.toLowerCase().includes(searchQ) || ch.includes(searchQ);
+      card.style.display = match?'':'none';
+      if(match) anyVisible=true;
+    });
+    const sec=document.getElementById('sec_'+cat.id);
+    if(sec) sec.classList.toggle('hide',!anyVisible);
+  });
+});
+
+// ══════════════════════════════════════════
+// COPY (PC + 모바일 폴백 포함)
+// ══════════════════════════════════════════
+function copyChar(ch, nm, el){
+  const doFlash = ()=>{
+    showToast(`"${ch}" 복사됨 — ${nm}`);
+    el.classList.add('copied');
+    setTimeout(()=>el.classList.remove('copied'),700);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ch).then(doFlash).catch(()=>fallbackCopy(ch, nm, doFlash));
+  } else {
+    fallbackCopy(ch, nm, doFlash);
+  }
+}
+function fallbackCopy(ch, nm, cb){
+  const ta=document.createElement('textarea');
+  ta.value=ch;
+  ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  if(cb) cb();
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+let toastTid;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTid);
+  toastTid=setTimeout(()=>t.classList.remove('show'),1400);
+}
+
+// ══════════════════════════════════════════
+// FAVORITES
+// ══════════════════════════════════════════
+function toggleFav(e, encCh, encNm){
+  e.stopPropagation();
+  const ch=decodeURIComponent(encCh), nm=decodeURIComponent(encNm);
+  const idx=favs.findIndex(f=>f.char===ch);
+  if(idx>=0) favs.splice(idx,1);
+  else favs.push({char:ch,name:nm});
+  saveFavs();
+  document.querySelectorAll(`.sc[data-char="${CSS.escape(ch)}"]`).forEach(card=>{
+    const isFaved=favs.some(f=>f.char===ch);
+    card.classList.toggle('favd',isFaved);
+    const btn=card.querySelector('.fav-btn');
+    if(btn){ btn.textContent=isFaved?'★':'☆'; btn.classList.toggle('on',isFaved); }
+  });
+  renderFav();
+  updateFabCnt();
+}
+function saveFavs(){
+  localStorage.setItem('iconic_favs', JSON.stringify(favs));
+}
+function updateFabCnt(){
+  document.getElementById('fabCnt').textContent=favs.length;
+}
+function renderFav(){
+  const el=document.getElementById('favContent');
+  el.innerHTML='';
+  if(!favs.length){
+    el.innerHTML='<div class="fp-empty"><span>☆</span><div>즐겨찾기가 비어있습니다<br>아이콘 우측 상단의 ☆을 눌러 추가하세요</div></div>';
+    return;
+  }
+  const grid=document.createElement('div');
+  grid.className='fp-grid';
+  favs.forEach(({char:ch,name:nm})=>{
+    const c=makeCard(ch,nm,true);
+    grid.appendChild(c);
+  });
+  el.appendChild(grid);
+}
+function openFav(){
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('favPanel').classList.add('open');
+  renderFav();
+}
+function closeFav(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('favPanel').classList.remove('open');
+}
+function copyAllFav(){
+  const txt=favs.map(f=>f.char).join('');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('즐겨찾기 전체 복사됨')).catch(()=>{
+      fallbackCopy(txt,'전체',()=>showToast('즐겨찾기 전체 복사됨'));
+    });
+  } else {
+    fallbackCopy(txt,'전체',()=>showToast('즐겨찾기 전체 복사됨'));
+  }
+}
+function clearFav(){
+  if(!confirm('즐겨찾기를 모두 삭제할까요?')) return;
+  favs=[];
+  saveFavs();
+  updateFabCnt();
+  renderFav();
+  document.querySelectorAll('.sc').forEach(c=>{
+    c.classList.remove('favd');
+    const btn=c.querySelector('.fav-btn');
+    if(btn){ btn.textContent='☆'; btn.classList.remove('on'); }
+  });
+}
+function downloadFav(mode){
+  if(!favs.length){ alert('즐겨찾기가 비어있습니다.'); return; }
+  const ts=new Date().toISOString().slice(0,10);
+  const txt = mode==='sym'
+    ? favs.map(f=>f.char).join('\n')
+    : favs.map(f=>`${f.char}\t${f.name}`).join('\n');
+  const blob=new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`ICONIC_즐겨찾기_${ts}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ══════════════════════════════════════════
+// START
+// ══════════════════════════════════════════
+
+// ══════════════════════════════════════════
+// BANNER
+// ══════════════════════════════════════════
+function initBanner(){
+  const tips = [
+    {icon:'👆', text:'아이콘을 탭하면 즉시 클립보드 복사'},
+    {icon:'☆', text:'우상단 ☆ 버튼으로 즐겨찾기 추가'},
+    {icon:'★', text:'우하단 즐겨찾기 버튼에서 모아보기·다운로드'},
+    {icon:'🔍', text:'검색창에서 한글 이름 또는 이모지로 검색'},
+    {icon:'📂', text:'상단 탭으로 카테고리 이동'},
+    {icon:'📋', text:'즐겨찾기 전체 복사로 한꺼번에 붙여넣기'},
+    {icon:'💾', text:'기호만 저장 또는 이름포함 저장 (.txt) 가능'},
+    {icon:'📱', text:'모바일·PC 모두 동일하게 복사 지원'},
+    {icon:'🏷️', text:'DOCX · XLSX · PPTX · HWP 2010 공통 사용 가능'},
+    {icon:'✨', text:'즐겨찾기는 브라우저에 자동 저장됨'},
+  ];
+  const banner = document.getElementById('banner');
+  // build double set for seamless loop
+  const set = [...tips, ...tips];
+  let html = '<div class="banner-track">';
+  set.forEach((t, i)=>{
+    if(i>0) html += '<span class="banner-sep">·</span>';
+    html += `<div class="banner-item"><span>${t.icon}</span><span>${t.text}</span></div>`;
+  });
+  html += '</div>';
+  banner.innerHTML = html;
+}
+
+initBanner();
+init();
+</script>
+</body>
+</html>
